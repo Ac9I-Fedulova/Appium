@@ -41,18 +41,16 @@ public class AppiumTest {
         driver = new AndroidDriver(getUrl(), desiredCapabilities);
         mobileObjects = new MobileObjects(driver);
     }
-/// проверить как в андройд студио
+
     @Test
     public void emptyInputFieldTest() {
+        mobileObjects.textToBeChanged.isDisplayed();
         mobileObjects.inputField.isDisplayed();
-        mobileObjects.inputField.click();
         mobileObjects.inputField.sendKeys("   ");
         driver.hideKeyboard();
         mobileObjects.btnChange.isDisplayed();
         mobileObjects.btnChange.click();
-        mobileObjects.textToBeChanged.isDisplayed();
         Assertions.assertEquals(startText, mobileObjects.textToBeChanged.getText());
-        mobileObjects.inputField.click();
         mobileObjects.inputField.clear();
         driver.hideKeyboard();
         mobileObjects.btnChange.isDisplayed();
@@ -63,7 +61,6 @@ public class AppiumTest {
     @Test
     public void openTextInAnotherActivityTest() {
         mobileObjects.inputField.isDisplayed();
-        mobileObjects.inputField.click();
         mobileObjects.inputField.sendKeys(textToSet);
         driver.hideKeyboard();
         mobileObjects.btnActivity.isDisplayed();
